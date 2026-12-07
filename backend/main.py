@@ -483,7 +483,8 @@ if __name__ == '__main__':
         sr.append_output(f'Error: {video_path} is not supported not corrupted.')
         exit(-1)
     sr.sub_areas = args.subtitle_area_coords
-    sr.video_out_path = args.output
+    if args.output is not None:
+        sr.video_out_path = args.output
     config.inpaintMode.value = args.inpaint_mode
     sr.run()
         
