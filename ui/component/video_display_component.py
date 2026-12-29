@@ -1,3 +1,4 @@
+import sys
 import cv2
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QMenu
 from PySide6.QtCore import Qt, Signal, QRect, QRectF, QObject, QEvent
@@ -6,6 +7,9 @@ from PySide6 import QtCore, QtWidgets, QtGui
 from qfluentwidgets import qconfig, CardWidget, HollowHandleStyle
 
 from backend.config import config, tr
+
+# macOS 没有原生的 SizeAllCursor, 由 Qt 自行绘制, 在 Qt 6.11.0/6.11.1 上会闪退 (QTBUG-147602), 因此改用系统自带的手形光标
+MOVE_CURSOR = Qt.OpenHandCursor if sys.platform == 'darwin' else Qt.SizeAllCursor
 
 class VideoDisplayComponent(QWidget):
     """视频显示组件，包含视频预览和选择框功能"""
@@ -662,7 +666,7 @@ class VideoDisplayComponent(QWidget):
                     self.video_display.setCursor(Qt.SizeBDiagCursor)
                     return
             elif pixel_rect.contains(pos):
-                self.video_display.setCursor(Qt.SizeAllCursor)
+                self.video_display.setCursor(MOVE_CURSOR)
                 return
         
         # 如果没有活动选区或鼠标不在活动选区上，检查所有其他选区
@@ -702,7 +706,7 @@ class VideoDisplayComponent(QWidget):
                     return
             # 检查鼠标是否在选择框内部
             elif pixel_rect.contains(pos):
-                self.video_display.setCursor(Qt.SizeAllCursor)
+                self.video_display.setCursor(MOVE_CURSOR)
                 return
         
         # 如果鼠标不在任何选区上，设置为默认光标

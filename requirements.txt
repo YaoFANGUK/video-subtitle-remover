@@ -3,6 +3,8 @@ opencv-python==4.11.0.86
 scikit-image==0.25.2
 tqdm==4.67.1
 pyside6-fluent-widgets==1.7.7
+# 6.11.0/6.11.1 crash on macOS when setting some cursors, e.g. SizeAllCursor (QTBUG-147602), fixed in 6.11.2
+PySide6!=6.11.0,!=6.11.1
 numpy==2.2.5
 av==17.0.0
 einops==0.8.1
